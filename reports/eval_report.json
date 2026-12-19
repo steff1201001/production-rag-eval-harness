@@ -1,0 +1,652 @@
+{
+  "generated_at": "2026-12-19T23:22:51.454999+00:00",
+  "dataset": "northbridge-banking-policy-golden-v1",
+  "k": 4,
+  "generation_model": "local-extractive-v1",
+  "judge_model": "local-faithfulness-judge-v1",
+  "judge_provider": "local",
+  "summary": {
+    "question_count": 16,
+    "retrieval_precision_at_k": 0.6562,
+    "retrieval_recall_at_k": 1.0,
+    "faithfulness": 1.0,
+    "citation_accuracy": 0.8125,
+    "citation_validity": 1.0,
+    "latency": {
+      "mean_ms": 0.767,
+      "p50_ms": 0.741,
+      "p95_ms": 1.028,
+      "max_ms": 1.093
+    },
+    "mean_estimated_cost_usd": 0.00013638,
+    "total_estimated_cost_usd": 0.00218205,
+    "mean_prompt_tokens": 400.94,
+    "mean_completion_tokens": 127.06
+  },
+  "items": [
+    {
+      "id": "q01",
+      "question": "What documents are required to open a personal checking account?",
+      "answer": "To open a personal checking account, the applicant must provide: An unexpired government-issued photo ID Social Security number or ITIN Proof of residential address dated within 90 days, such as a utility bill or lease, if the address is not printed on the photo ID An initial deposit of at least $25 for basic checking This policy describes eligibility, documentation, funding, and approval rules for opening personal checking and savings accounts at Northbridge Community Bank. Before a personal checking or savings account is opened, the bank must collect: Full legal name Date of birth Residential street address (a P.O. box alone is not sufficient) Taxpayer identification number (SSN or ITIN) An unexpired government-issued photo identification, such as a passport, state driver license, or military ID Account opening documents, including CIP evidence, are retained for five years after the account is closed. [POL-ACCT-001] [POL-KYC-001] [POL-RET-001]",
+      "relevant_doc_ids": [
+        "POL-ACCT-001",
+        "POL-KYC-001"
+      ],
+      "expected_citations": [
+        "POL-ACCT-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-ACCT-001",
+        "POL-KYC-001",
+        "POL-RET-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-ACCT-001#documents-required-to-open-a-personal-checking-account",
+        "POL-ACCT-001#purpose",
+        "POL-KYC-001#required-identity-evidence",
+        "POL-RET-001#deposit-and-loan-records"
+      ],
+      "predicted_citations": [
+        "POL-ACCT-001",
+        "POL-KYC-001",
+        "POL-RET-001"
+      ],
+      "retrieval_precision_at_k": 0.6667,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "2/2 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 0.5,
+      "citation_validity": 1.0,
+      "latency_ms": 1.093,
+      "prompt_tokens": 482,
+      "completion_tokens": 247,
+      "estimated_cost_usd": 0.0002205,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q02",
+      "question": "When must the bank file a Currency Transaction Report for cash activity?",
+      "answer": "A Currency Transaction Report (CTR) is filed for cash-in or cash-out transactions that exceed $10,000 in a single business day by or on behalf of the same person. Cash funding above $10,000 triggers Currency Transaction Report procedures under POL-AML-001. Currency Transaction Reports and supporting cash logs are retained for five years. Structuring is the act of breaking cash deposits or withdrawals into amounts at or below $10,000 to evade Currency Transaction Report filing. [POL-AML-001] [POL-ACCT-001] [POL-RET-001]",
+      "relevant_doc_ids": [
+        "POL-AML-001"
+      ],
+      "expected_citations": [
+        "POL-AML-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-AML-001",
+        "POL-ACCT-001",
+        "POL-RET-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-AML-001#currency-transaction-reports",
+        "POL-ACCT-001#funding",
+        "POL-RET-001#transaction-and-payment-records",
+        "POL-AML-001#structuring"
+      ],
+      "predicted_citations": [
+        "POL-AML-001",
+        "POL-ACCT-001",
+        "POL-RET-001"
+      ],
+      "retrieval_precision_at_k": 0.3333,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 0.5,
+      "citation_validity": 1.0,
+      "latency_ms": 0.801,
+      "prompt_tokens": 420,
+      "completion_tokens": 152,
+      "estimated_cost_usd": 0.0001542,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q03",
+      "question": "What is structuring and how should staff handle it?",
+      "answer": "Structuring is the act of breaking cash deposits or withdrawals into amounts at or below $10,000 to evade Currency Transaction Report filing. Staff must not advise a customer how to avoid a CTR. Apparent structuring is escalated the same day, even if each individual transaction is below the reporting threshold. Scenarios include rapid movement of funds, activity inconsistent with the customer profile, structuring, and high-risk corridor wires. [POL-AML-001]",
+      "relevant_doc_ids": [
+        "POL-AML-001"
+      ],
+      "expected_citations": [
+        "POL-AML-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-AML-001",
+        "POL-PRIV-001",
+        "POL-LOAN-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-AML-001#structuring",
+        "POL-AML-001#transaction-monitoring",
+        "POL-PRIV-001#handling-rules-for-staff",
+        "POL-LOAN-001#prohibited-practices"
+      ],
+      "predicted_citations": [
+        "POL-AML-001"
+      ],
+      "retrieval_precision_at_k": 0.3333,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms": 0.627,
+      "prompt_tokens": 381,
+      "completion_tokens": 113,
+      "estimated_cost_usd": 0.00012495,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q04",
+      "question": "What is the cutoff time for domestic Fedwire outgoing wires?",
+      "answer": "Domestic Fedwire outgoing wires submitted after 4:30 p.m. Eastern Time on a business day are processed on the next business day. International SWIFT wires submitted after 3:00 p.m. Eastern Time are processed on the next business day. The standard outgoing domestic wire fee is $25. Outgoing domestic wires cost $25. [POL-WIRE-001] [POL-FEE-001]",
+      "relevant_doc_ids": [
+        "POL-WIRE-001"
+      ],
+      "expected_citations": [
+        "POL-WIRE-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-WIRE-001",
+        "POL-FEE-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-WIRE-001#cutoff-times",
+        "POL-WIRE-001#fees",
+        "POL-FEE-001#wire-and-stop-payment-fees",
+        "POL-WIRE-001#customer-authentication"
+      ],
+      "predicted_citations": [
+        "POL-WIRE-001",
+        "POL-FEE-001"
+      ],
+      "retrieval_precision_at_k": 0.5,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 0.6667,
+      "citation_validity": 1.0,
+      "latency_ms": 0.683,
+      "prompt_tokens": 408,
+      "completion_tokens": 104,
+      "estimated_cost_usd": 0.0001236,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q05",
+      "question": "When is callback verification required for an outgoing wire?",
+      "answer": "This policy governs outgoing and incoming wire transfers for retail and commercial customers of Northbridge Community Bank, including cutoff times, callback verification, sanctions screening, and recall procedures. Outgoing wires of $5,000 or more require callback verification to a phone number already on file. The standard outgoing domestic wire fee is $25. The standard outgoing international wire fee is $45. [POL-WIRE-001]",
+      "relevant_doc_ids": [
+        "POL-WIRE-001"
+      ],
+      "expected_citations": [
+        "POL-WIRE-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-WIRE-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-WIRE-001#purpose",
+        "POL-WIRE-001#customer-authentication",
+        "POL-WIRE-001#fees",
+        "POL-WIRE-001#sanctions-screening"
+      ],
+      "predicted_citations": [
+        "POL-WIRE-001"
+      ],
+      "retrieval_precision_at_k": 1.0,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms": 0.644,
+      "prompt_tokens": 389,
+      "completion_tokens": 103,
+      "estimated_cost_usd": 0.00012015,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q06",
+      "question": "How long does the bank have to investigate an unauthorized debit card transaction?",
+      "answer": "This policy covers debit card issuance, PIN handling, lost or stolen cards, unauthorized transaction disputes, and provisional credit for Northbridge Community Bank consumer accounts. A customer must notify the bank of an unauthorized electronic fund transfer within 60 days after the statement showing the transfer is sent. Customers must report a lost or stolen debit card immediately through the 24-hour card line or digital banking. Liability for unauthorized debit card transactions follows Regulation E. [POL-CARD-001]",
+      "relevant_doc_ids": [
+        "POL-CARD-001"
+      ],
+      "expected_citations": [
+        "POL-CARD-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-CARD-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-CARD-001#purpose",
+        "POL-CARD-001#unauthorized-transaction-disputes",
+        "POL-CARD-001#lost-or-stolen-cards",
+        "POL-CARD-001#merchant-disputes"
+      ],
+      "predicted_citations": [
+        "POL-CARD-001"
+      ],
+      "retrieval_precision_at_k": 1.0,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms": 0.808,
+      "prompt_tokens": 419,
+      "completion_tokens": 118,
+      "estimated_cost_usd": 0.00013365,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q07",
+      "question": "What minimum FICO score and debt-to-income ratio are required for an unsecured personal loan?",
+      "answer": "Unsecured personal loans require a minimum FICO score of 660, a debt-to-income ratio at or below 40 percent, and at least 12 months of credit history. Auto loans require a minimum FICO score of 640 and a loan-to-value ratio at or below 110 percent of vehicle value. Debt-to-income is monthly debt obligations, including the proposed loan payment, divided by gross monthly income. Unsecured personal loans fund to the customer's Northbridge deposit account. [POL-LOAN-001]",
+      "relevant_doc_ids": [
+        "POL-LOAN-001"
+      ],
+      "expected_citations": [
+        "POL-LOAN-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-LOAN-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-LOAN-001#credit-criteria",
+        "POL-LOAN-001#debt-to-income-calculation",
+        "POL-LOAN-001#funding-and-right-of-rescission",
+        "POL-LOAN-001#purpose"
+      ],
+      "predicted_citations": [
+        "POL-LOAN-001"
+      ],
+      "retrieval_precision_at_k": 1.0,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms": 0.874,
+      "prompt_tokens": 385,
+      "completion_tokens": 131,
+      "estimated_cost_usd": 0.00013635,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q08",
+      "question": "Can staff send customer nonpublic personal information through personal email?",
+      "answer": "Staff must not send NPI through personal email or unapproved messaging apps. Nonpublic personal information (NPI) includes Social Security numbers, account numbers, balances, transaction history, loan files, and authentication data. Public information such as a name on a recorded mortgage is not NPI by itself, but combinations that identify a customer and reveal a financial relationship are treated as NPI. This policy defines how Northbridge Community Bank collects, uses, shares, and protects customer nonpublic personal information under the Gramm-Leach-Bliley Act and applicable state privacy laws. [POL-PRIV-001]",
+      "relevant_doc_ids": [
+        "POL-PRIV-001"
+      ],
+      "expected_citations": [
+        "POL-PRIV-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-PRIV-001",
+        "POL-LOAN-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-PRIV-001#handling-rules-for-staff",
+        "POL-PRIV-001#nonpublic-personal-information",
+        "POL-PRIV-001#purpose",
+        "POL-LOAN-001#funding-and-right-of-rescission"
+      ],
+      "predicted_citations": [
+        "POL-PRIV-001"
+      ],
+      "retrieval_precision_at_k": 0.5,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms": 0.762,
+      "prompt_tokens": 394,
+      "completion_tokens": 144,
+      "estimated_cost_usd": 0.0001455,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q09",
+      "question": "How quickly must a written customer complaint be acknowledged and resolved?",
+      "answer": "Written complaints are acknowledged within five business days. A complaint is any expression of dissatisfaction about a product, service, fee, employee, or decision, whether oral or written. Every complaint is logged in the complaint system within one business day with the customer identifier, product, channel, and a factual summary. Staff must not discourage a customer from filing a complaint. [POL-COMP-001]",
+      "relevant_doc_ids": [
+        "POL-COMP-001"
+      ],
+      "expected_citations": [
+        "POL-COMP-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-COMP-001",
+        "POL-RET-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-COMP-001#acknowledgement-and-resolution-timelines",
+        "POL-COMP-001#definition",
+        "POL-COMP-001#intake",
+        "POL-RET-001#complaint-and-privacy-records"
+      ],
+      "predicted_citations": [
+        "POL-COMP-001"
+      ],
+      "retrieval_precision_at_k": 0.5,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms": 0.744,
+      "prompt_tokens": 411,
+      "completion_tokens": 101,
+      "estimated_cost_usd": 0.00012225,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q10",
+      "question": "When is the basic checking monthly maintenance fee waived?",
+      "answer": "Basic checking has a $12 monthly maintenance fee. The fee is waived when the account maintains a $500 average daily balance or receives a qualifying direct deposit of at least $250 in the statement cycle. Savings accounts have a $5 monthly fee waived when the balance is at least $300. Basic checking has no monthly fee when the customer maintains a $500 average daily balance or receives a qualifying direct deposit of at least $250. [POL-FEE-001] [POL-ACCT-001]",
+      "relevant_doc_ids": [
+        "POL-FEE-001",
+        "POL-ACCT-001"
+      ],
+      "expected_citations": [
+        "POL-FEE-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-FEE-001",
+        "POL-ACCT-001",
+        "POL-OD-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-FEE-001#monthly-maintenance",
+        "POL-ACCT-001#account-types",
+        "POL-ACCT-001#documents-required-to-open-a-personal-checking-account",
+        "POL-OD-001#purpose"
+      ],
+      "predicted_citations": [
+        "POL-FEE-001",
+        "POL-ACCT-001"
+      ],
+      "retrieval_precision_at_k": 0.6667,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 0.6667,
+      "citation_validity": 1.0,
+      "latency_ms": 0.67,
+      "prompt_tokens": 428,
+      "completion_tokens": 130,
+      "estimated_cost_usd": 0.0001422,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q11",
+      "question": "Do customers need to opt in before overdraft fees are charged on ATM or everyday debit card transactions?",
+      "answer": "Regulation E requires affirmative opt-in before the bank charges an overdraft fee on ATM or everyday debit-card transactions. Checks, ACH debits, and recurring debit-card payments may be paid into overdraft at the bank's discretion. Everyday debit-card and ATM transactions are declined when funds are insufficient unless the customer has opted in to overdraft coverage for those transactions. Overdraft and NSF fees are not charged on transactions of $5 or less. [POL-OD-001] [POL-FEE-001]",
+      "relevant_doc_ids": [
+        "POL-OD-001"
+      ],
+      "expected_citations": [
+        "POL-OD-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-OD-001",
+        "POL-FEE-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-OD-001#opt-in-for-atm-and-everyday-debit",
+        "POL-OD-001#standard-practice",
+        "POL-FEE-001#overdraft-and-nsf-fees",
+        "POL-OD-001#fees-and-caps"
+      ],
+      "predicted_citations": [
+        "POL-OD-001",
+        "POL-FEE-001"
+      ],
+      "retrieval_precision_at_k": 0.5,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 0.6667,
+      "citation_validity": 1.0,
+      "latency_ms": 1.007,
+      "prompt_tokens": 480,
+      "completion_tokens": 131,
+      "estimated_cost_usd": 0.0001506,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q12",
+      "question": "How long are authentication and administrative audit logs retained?",
+      "answer": "Authentication and administrative audit logs are retained for 18 months. Production systems emit structured audit logs for authentication, authorization failures, data exports, and administrative changes. Logs are retained for 18 months in the central logging platform and are protected from alteration. Currency Transaction Reports and supporting cash logs are retained for five years. [POL-RET-001] [POL-SEC-001]",
+      "relevant_doc_ids": [
+        "POL-SEC-001",
+        "POL-RET-001"
+      ],
+      "expected_citations": [
+        "POL-RET-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-RET-001",
+        "POL-SEC-001",
+        "POL-PRIV-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-RET-001#security-and-audit-logs",
+        "POL-SEC-001#logging-and-monitoring",
+        "POL-RET-001#transaction-and-payment-records",
+        "POL-PRIV-001#handling-rules-for-staff"
+      ],
+      "predicted_citations": [
+        "POL-RET-001",
+        "POL-SEC-001"
+      ],
+      "retrieval_precision_at_k": 0.6667,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 0.6667,
+      "citation_validity": 1.0,
+      "latency_ms": 0.651,
+      "prompt_tokens": 351,
+      "completion_tokens": 96,
+      "estimated_cost_usd": 0.00011025,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q13",
+      "question": "How long must CIP records be retained after an account is closed?",
+      "answer": "Account opening documents, including CIP evidence, are retained for five years after the account is closed. CIP records, including copies of identification and verification results, are retained for five years after the account is closed. Privacy notices and opt-out records are retained for five years after the customer relationship ends. Security incident records are retained for five years after closure. [POL-RET-001] [POL-KYC-001]",
+      "relevant_doc_ids": [
+        "POL-KYC-001",
+        "POL-RET-001"
+      ],
+      "expected_citations": [
+        "POL-KYC-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-RET-001",
+        "POL-KYC-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-RET-001#deposit-and-loan-records",
+        "POL-KYC-001#recordkeeping",
+        "POL-RET-001#complaint-and-privacy-records",
+        "POL-RET-001#security-and-audit-logs"
+      ],
+      "predicted_citations": [
+        "POL-RET-001",
+        "POL-KYC-001"
+      ],
+      "retrieval_precision_at_k": 1.0,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 0.6667,
+      "citation_validity": 1.0,
+      "latency_ms": 0.738,
+      "prompt_tokens": 342,
+      "completion_tokens": 109,
+      "estimated_cost_usd": 0.0001167,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q14",
+      "question": "What encryption is required for customer NPI in transit and at rest?",
+      "answer": "Customer NPI is encrypted in transit with TLS 1.2 or higher and at rest with AES-256. Encryption keys are stored in the bank key-management service. Public information such as a name on a recorded mortgage is not NPI by itself, but combinations that identify a customer and reveal a financial relationship are treated as NPI. The bank does not sell customer NPI. [POL-SEC-001] [POL-PRIV-001]",
+      "relevant_doc_ids": [
+        "POL-SEC-001"
+      ],
+      "expected_citations": [
+        "POL-SEC-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-SEC-001",
+        "POL-PRIV-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-SEC-001#encryption",
+        "POL-PRIV-001#handling-rules-for-staff",
+        "POL-PRIV-001#nonpublic-personal-information",
+        "POL-PRIV-001#sharing"
+      ],
+      "predicted_citations": [
+        "POL-SEC-001",
+        "POL-PRIV-001"
+      ],
+      "retrieval_precision_at_k": 0.5,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 0.6667,
+      "citation_validity": 1.0,
+      "latency_ms": 0.727,
+      "prompt_tokens": 403,
+      "completion_tokens": 113,
+      "estimated_cost_usd": 0.00012825,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q15",
+      "question": "What happens if a wire matches a sanctions list?",
+      "answer": "Every outgoing and incoming wire is screened against OFAC and internal sanctions lists before release. A potential match places the wire in a hold queue. Payments Operations must not release a held wire until Sanctions Compliance clears the match. This policy governs outgoing and incoming wire transfers for retail and commercial customers of Northbridge Community Bank, including cutoff times, callback verification, sanctions screening, and recall procedures. [POL-WIRE-001]",
+      "relevant_doc_ids": [
+        "POL-WIRE-001"
+      ],
+      "expected_citations": [
+        "POL-WIRE-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-WIRE-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-WIRE-001#sanctions-screening",
+        "POL-WIRE-001#purpose",
+        "POL-WIRE-001#fees",
+        "POL-WIRE-001#overview"
+      ],
+      "predicted_citations": [
+        "POL-WIRE-001"
+      ],
+      "retrieval_precision_at_k": 1.0,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms": 0.603,
+      "prompt_tokens": 337,
+      "completion_tokens": 105,
+      "estimated_cost_usd": 0.00011355,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    },
+    {
+      "id": "q16",
+      "question": "May the existence of a Suspicious Activity Report be disclosed to the customer?",
+      "answer": "A Suspicious Activity Report (SAR) is filed when the bank knows, suspects, or has reason to suspect that a transaction involves funds from illegal activity, is designed to evade BSA reporting, or has no apparent lawful purpose. SAR filings and the existence of a SAR must never be disclosed to the customer. This policy defines how Northbridge Community Bank monitors customer activity for money laundering, terrorist financing, and related financial crime. It covers transaction monitoring, alerts, suspicious activity reporting, and Currency Transaction Reports. [POL-AML-001]",
+      "relevant_doc_ids": [
+        "POL-AML-001"
+      ],
+      "expected_citations": [
+        "POL-AML-001"
+      ],
+      "retrieved_doc_ids": [
+        "POL-AML-001",
+        "POL-RET-001",
+        "POL-SEC-001"
+      ],
+      "retrieved_chunk_ids": [
+        "POL-AML-001#suspicious-activity-reports",
+        "POL-AML-001#purpose",
+        "POL-RET-001#transaction-and-payment-records",
+        "POL-SEC-001#vendor-access"
+      ],
+      "predicted_citations": [
+        "POL-AML-001"
+      ],
+      "retrieval_precision_at_k": 0.3333,
+      "retrieval_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "faithfulness_rationale": "4/4 answer sentences were supported by retrieved policy text.",
+      "citation_accuracy": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms": 0.843,
+      "prompt_tokens": 385,
+      "completion_tokens": 136,
+      "estimated_cost_usd": 0.00013935,
+      "model": "local-extractive-v1",
+      "provider": "local",
+      "judge_model": "local-faithfulness-judge-v1",
+      "judge_provider": "local"
+    }
+  ]
+}

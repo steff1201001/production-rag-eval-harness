@@ -1,0 +1,33 @@
+services:
+  rag-api:
+    build: .
+    container_name: northbridge-rag-api
+    ports:
+      - "8000:8000"
+    environment:
+      RAG_LOG_LEVEL: INFO
+      RAG_TOP_K: "4"
+      RAG_AUDIT_LOG_PATH: /app/logs/audit.jsonl
+      RAG_REPORTS_DIR: /app/reports
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  evaluator:
+    build: .
+    profiles: ["eval"]
+    environment:
+      RAG_AUDIT_LOG_PATH: /app/logs/eval-audit.jsonl
+      RAG_REPORTS_DIR: /app/reports
+    volumes:
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+    command: ["python", "-m", "rag_service.evaluator"]
+    depends_on:
+      - rag-api

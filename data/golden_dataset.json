@@ -1,0 +1,119 @@
+{
+  "name": "northbridge-banking-policy-golden-v1",
+  "description": "Golden questions for retrieval, citation, faithfulness, latency, and cost evaluation of the Northbridge policy RAG service.",
+  "k": 4,
+  "items": [
+    {
+      "id": "q01",
+      "question": "What documents are required to open a personal checking account?",
+      "relevant_doc_ids": ["POL-ACCT-001", "POL-KYC-001"],
+      "expected_citations": ["POL-ACCT-001"],
+      "reference_answer": "A personal checking account requires an unexpired government-issued photo ID, SSN or ITIN, proof of residential address dated within 90 days if the address is not on the photo ID, and an initial deposit of at least $25. Identity evidence is verified under the CIP policy."
+    },
+    {
+      "id": "q02",
+      "question": "When must the bank file a Currency Transaction Report for cash activity?",
+      "relevant_doc_ids": ["POL-AML-001"],
+      "expected_citations": ["POL-AML-001"],
+      "reference_answer": "A CTR is filed for cash-in or cash-out transactions that exceed $10,000 in a single business day by or on behalf of the same person. Multiple cash transactions are aggregated, and CTRs are filed within 15 calendar days."
+    },
+    {
+      "id": "q03",
+      "question": "What is structuring and how should staff handle it?",
+      "relevant_doc_ids": ["POL-AML-001"],
+      "expected_citations": ["POL-AML-001"],
+      "reference_answer": "Structuring is breaking cash deposits or withdrawals into amounts at or below $10,000 to evade CTR filing. Staff must not advise customers how to avoid a CTR and must escalate apparent structuring the same day."
+    },
+    {
+      "id": "q04",
+      "question": "What is the cutoff time for domestic Fedwire outgoing wires?",
+      "relevant_doc_ids": ["POL-WIRE-001"],
+      "expected_citations": ["POL-WIRE-001"],
+      "reference_answer": "Domestic Fedwire outgoing wires submitted after 4:30 p.m. Eastern Time on a business day are processed on the next business day."
+    },
+    {
+      "id": "q05",
+      "question": "When is callback verification required for an outgoing wire?",
+      "relevant_doc_ids": ["POL-WIRE-001"],
+      "expected_citations": ["POL-WIRE-001"],
+      "reference_answer": "Outgoing wires of $5,000 or more require callback verification to a phone number already on file. Staff must not use a phone number supplied only in the wire request."
+    },
+    {
+      "id": "q06",
+      "question": "How long does the bank have to investigate an unauthorized debit card transaction?",
+      "relevant_doc_ids": ["POL-CARD-001"],
+      "expected_citations": ["POL-CARD-001"],
+      "reference_answer": "The bank investigates within 10 business days. If more time is needed, it may take up to 45 days and must provide provisional credit within 10 business days when Regulation E requires it. Some cases may extend to 90 days."
+    },
+    {
+      "id": "q07",
+      "question": "What minimum FICO score and debt-to-income ratio are required for an unsecured personal loan?",
+      "relevant_doc_ids": ["POL-LOAN-001"],
+      "expected_citations": ["POL-LOAN-001"],
+      "reference_answer": "Unsecured personal loans require a minimum FICO score of 660 and a debt-to-income ratio at or below 40 percent."
+    },
+    {
+      "id": "q08",
+      "question": "Can staff send customer nonpublic personal information through personal email?",
+      "relevant_doc_ids": ["POL-PRIV-001"],
+      "expected_citations": ["POL-PRIV-001"],
+      "reference_answer": "No. Staff must not send NPI through personal email or unapproved messaging apps."
+    },
+    {
+      "id": "q09",
+      "question": "How quickly must a written customer complaint be acknowledged and resolved?",
+      "relevant_doc_ids": ["POL-COMP-001"],
+      "expected_citations": ["POL-COMP-001"],
+      "reference_answer": "Written complaints are acknowledged within five business days. Standard complaints are resolved within 15 business days. Complex complaints may take up to 30 business days, with a status update at day 15."
+    },
+    {
+      "id": "q10",
+      "question": "When is the basic checking monthly maintenance fee waived?",
+      "relevant_doc_ids": ["POL-FEE-001", "POL-ACCT-001"],
+      "expected_citations": ["POL-FEE-001"],
+      "reference_answer": "The $12 monthly maintenance fee is waived when the account maintains a $500 average daily balance or receives a qualifying direct deposit of at least $250 in the statement cycle."
+    },
+    {
+      "id": "q11",
+      "question": "Do customers need to opt in before overdraft fees are charged on ATM or everyday debit card transactions?",
+      "relevant_doc_ids": ["POL-OD-001"],
+      "expected_citations": ["POL-OD-001"],
+      "reference_answer": "Yes. Regulation E requires affirmative opt-in before the bank charges an overdraft fee on ATM or everyday debit-card transactions. Customers may revoke consent at any time."
+    },
+    {
+      "id": "q12",
+      "question": "How long are authentication and administrative audit logs retained?",
+      "relevant_doc_ids": ["POL-SEC-001", "POL-RET-001"],
+      "expected_citations": ["POL-RET-001"],
+      "reference_answer": "Authentication and administrative audit logs are retained for 18 months."
+    },
+    {
+      "id": "q13",
+      "question": "How long must CIP records be retained after an account is closed?",
+      "relevant_doc_ids": ["POL-KYC-001", "POL-RET-001"],
+      "expected_citations": ["POL-KYC-001"],
+      "reference_answer": "CIP records, including copies of identification and verification results, are retained for five years after the account is closed."
+    },
+    {
+      "id": "q14",
+      "question": "What encryption is required for customer NPI in transit and at rest?",
+      "relevant_doc_ids": ["POL-SEC-001"],
+      "expected_citations": ["POL-SEC-001"],
+      "reference_answer": "Customer NPI is encrypted in transit with TLS 1.2 or higher and at rest with AES-256."
+    },
+    {
+      "id": "q15",
+      "question": "What happens if a wire matches a sanctions list?",
+      "relevant_doc_ids": ["POL-WIRE-001"],
+      "expected_citations": ["POL-WIRE-001"],
+      "reference_answer": "A potential sanctions match places the wire in a hold queue. The wire must not be released until Sanctions Compliance clears the match. True matches are blocked and reported according to OFAC procedures."
+    },
+    {
+      "id": "q16",
+      "question": "May the existence of a Suspicious Activity Report be disclosed to the customer?",
+      "relevant_doc_ids": ["POL-AML-001"],
+      "expected_citations": ["POL-AML-001"],
+      "reference_answer": "No. SAR filings and the existence of a SAR must never be disclosed to the customer."
+    }
+  ]
+}
