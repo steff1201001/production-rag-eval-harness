@@ -28,7 +28,7 @@ The service is a retrieve-then-generate pipeline with a local-first runtime:
 1. Policy markdown is split on `##` headings into chunks. Each chunk keeps a stable document ID such as `POL-AML-001`.
 2. An in-memory Okapi BM25 index ranks chunks for a question. BM25 was chosen over embeddings so the project stays deterministic, offline, and free of model downloads.
 3. The generator answers from retrieved chunks and attaches citations in the form `[POL-WIRE-001]`. If `OPENAI_API_KEY` is set, the service calls an OpenAI-compatible chat API. If the key is absent, or the remote call fails, it uses a deterministic extractive generator (`local-extractive-v1`).
-4. FastAPI exposes `GET /health` and `POST /v1/query`. Request bodies are validated with Pydantic. Validation errors return HTTP 422, and unexpected failures return a request ID without a stack trace.
+4. FastAPI exposes `GET /health`, `POST /v1/query`, `GET /v1/examples`, `POST /v1/evaluate`, and a console UI at `/`. Request bodies are validated with Pydantic. Validation errors return HTTP 422, and unexpected failures return a request ID without a stack trace.
 5. Configuration is loaded from environment variables through `pydantic-settings`. See `.env.example`.
 6. Every query writes structured JSON logs and an append-only audit event covering the question, retrieved documents, latency, and model usage.
 
@@ -130,6 +130,8 @@ pip install -r requirements.txt
 export PYTHONPATH=src
 uvicorn rag_service.api:app --host 0.0.0.0 --port 8000
 ```
+
+Then open [http://127.0.0.1:8000](http://127.0.0.1:8000). The console queries the service, shows citations and retrieved chunks, and can run the evaluation harness. `GET /v1` still returns the JSON endpoint index.
 
 Health check:
 

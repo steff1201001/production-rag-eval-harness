@@ -17,8 +17,17 @@ def test_health_reports_ready_index(client: TestClient) -> None:
 
 
 def test_root_lists_endpoints(client: TestClient) -> None:
-    response = client.get("/")
+    response = client.get("/v1")
     assert response.status_code == 200
     payload = response.json()
     assert payload["health"] == "/health"
     assert payload["query"] == "/v1/query"
+
+
+def test_console_ui_and_examples(client: TestClient) -> None:
+    ui = client.get("/")
+    assert ui.status_code == 200
+    assert "Evaluation Harness" in ui.text
+    examples = client.get("/v1/examples")
+    assert examples.status_code == 200
+    assert len(examples.json()["items"]) == 16

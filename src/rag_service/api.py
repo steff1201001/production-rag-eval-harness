@@ -2,19 +2,27 @@
 
 from __future__ import annotations
 
+import json
 import logging
+import threading
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from rag_service.config import get_settings
+from rag_service.evaluator import EvaluationHarness, load_golden_dataset
 from rag_service.logging_config import configure_logging, log_event
 from rag_service.pipeline import RAGPipeline
 from rag_service.schemas import ErrorResponse, HealthResponse, QueryRequest, QueryResponse
+
+STATIC_DIR = Path(__file__).resolve().parent / "static"
+_EVAL_LOCK = threading.Lock()
 
 logger = logging.getLogger("rag_service.api")
 
@@ -40,7 +48,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Northbridge Policy RAG",
     description="Containerized banking-policy RAG service with evaluation and observability.",
-    version="1.0.0",
+    version="1.1.0",
     lifespan=lifespan,
 )
 
@@ -53,6 +61,17 @@ def _request_id(request: Request) -> str:
 async def attach_request_id(request: Request, call_next):
     request_id = request.headers.get("x-request-id") or str(uuid.uuid4())
     request.state.request_id = request_id
+    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+        site = request.headers.get("sec-fetch-site")
+        if site and site not in {"same-origin", "none"}:
+            payload = ErrorResponse(
+                error="http_error",
+                detail="Cross-site request refused.",
+                request_id=request_id,
+            )
+            refused = JSONResponse(status_code=403, content=payload.model_dump())
+            refused.headers["x-request-id"] = request_id
+            return refused
     response = await call_next(request)
     response.headers["x-request-id"] = request_id
     return response
@@ -146,10 +165,59 @@ async def query(payload: QueryRequest, request: Request) -> QueryResponse:
         raise HTTPException(status_code=500, detail="Query processing failed.") from exc
 
 
-@app.get("/")
+@app.get("/v1")
 async def root() -> dict[str, Any]:
     return {
         "service": "Northbridge Policy RAG",
         "health": "/health",
         "query": "/v1/query",
+        "examples": "/v1/examples",
+        "evaluate": "/v1/evaluate",
+        "ui": "/",
     }
+
+
+@app.get("/v1/examples")
+async def examples(request: Request) -> dict[str, Any]:
+    settings = request.app.state.settings
+    dataset = load_golden_dataset(settings.resolved_golden_path)
+    items = [
+        {"id": item.get("id"), "question": item.get("question")}
+        for item in dataset.get("items", [])
+    ]
+    return {"dataset": dataset.get("name"), "items": items}
+
+
+@app.get("/v1/evaluate/latest")
+async def latest_evaluation(request: Request) -> dict[str, Any]:
+    settings = request.app.state.settings
+    report_path = settings.reports_dir / "eval_report.json"
+    if not report_path.exists():
+        raise HTTPException(status_code=404, detail="No evaluation report is available yet.")
+    return json.loads(report_path.read_text(encoding="utf-8"))
+
+
+@app.post("/v1/evaluate")
+async def run_evaluation(request: Request) -> dict[str, Any]:
+    if not _EVAL_LOCK.acquire(blocking=False):
+        raise HTTPException(status_code=409, detail="An evaluation run is already in progress.")
+    try:
+        harness = EvaluationHarness(
+            pipeline=request.app.state.pipeline,
+            settings=request.app.state.settings,
+        )
+        return harness.run_and_write()
+    finally:
+        _EVAL_LOCK.release()
+
+
+@app.get("/")
+async def demo_ui() -> FileResponse:
+    index = STATIC_DIR / "index.html"
+    if not index.exists():
+        raise HTTPException(status_code=404, detail="Demo UI is missing")
+    return FileResponse(index)
+
+
+if STATIC_DIR.exists():
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northbridge · Policy RAG Service</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230f6e67'/></svg>" />
+  <style>
+    :root {
+      --navy: #10243f;
+      --navy-2: #1b3b63;
+      --teal: #0f6e67;
+      --gold: #b0893e;
+      --bg: #f4f0e6;
+      --card: #fffdf8;
+      --text: #1b2430;
+      --muted: #5c6b7a;
+      --line: #e2d9c8;
+      --danger: #9b2c2c;
+      --ok: #1f7a4d;
+      --shadow: 0 16px 40px rgba(16, 36, 63, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(16, 36, 63, 0.08), transparent 30%),
+        linear-gradient(180deg, #f7f4ec 0%, var(--bg) 100%);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: white;
+      padding: 1.35rem 1.5rem 1.15rem;
+    }
+    .wrap { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; }
+    .brand { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    h1 { margin: 0 0 0.35rem; font-size: clamp(1.25rem, 2vw, 1.7rem); }
+    header p { margin: 0; color: #d7e2ef; max-width: 48rem; line-height: 1.45; }
+    .pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.82rem;
+    }
+    main { padding: 1.15rem 0 2.4rem; }
+    .layout { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 1rem; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.1rem 1.15rem;
+    }
+    label { display: block; font-weight: 650; margin-bottom: 0.35rem; }
+    textarea, select, button { font: inherit; }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      padding: 0.75rem;
+      border: 1px solid #cfc4b0;
+      border-radius: 12px;
+      background: white;
+    }
+    select {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.6rem;
+      border: 1px solid #cfc4b0;
+      border-radius: 10px;
+      background: white;
+    }
+    .actions { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 0.85rem; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 0.62rem 0.95rem;
+      cursor: pointer;
+      background: var(--teal);
+      color: white;
+    }
+    button.secondary { background: white; color: var(--navy); border: 1px solid #cfc4b0; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid #14857c; outline-offset: 2px; }
+    .examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+    .examples button {
+      background: #f7f3ea;
+      color: var(--navy);
+      border: 1px solid #ddd2bf;
+      padding: 0.38rem 0.62rem;
+      font-size: 0.86rem;
+    }
+    h2 { margin: 0 0 0.55rem; font-size: 1.05rem; }
+    .muted { color: var(--muted); }
+    .empty, .error, .loading { border-radius: 14px; padding: 1rem; background: #f7f3ea; }
+    .error { background: #fbeeee; color: var(--danger); }
+    .answer { white-space: pre-wrap; line-height: 1.55; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; margin: 0.2rem 0 1rem; }
+    .stat { background: #f7f3ea; border-radius: 12px; padding: 0.65rem 0.7rem; }
+    .stat b { display: block; font-size: 1.02rem; }
+    .cite, .chunk, .item {
+      border-left: 3px solid var(--gold);
+      background: #faf7f0;
+      padding: 0.55rem 0.7rem;
+      margin: 0.5rem 0;
+      border-radius: 0 10px 10px 0;
+    }
+    .chunk { border-left-color: var(--teal); }
+    @media (max-width: 860px) {
+      .layout, .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <div>
+        <h1>Productionized RAG Service with Evaluation Harness &amp; Observability</h1>
+        <p>Query Northbridge Community Bank policies, inspect citations and retrieved chunks, and run the golden evaluation harness against the same service.</p>
+      </div>
+      <div class="pills" id="health"><span class="pill">Checking service…</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="layout">
+      <section class="panel">
+        <label for="question">Policy question</label>
+        <textarea id="question" maxlength="2000" placeholder="What is the cutoff time for domestic Fedwire outgoing wires?"></textarea>
+        <label for="top_k" style="margin-top:0.75rem;">Retrieved chunks</label>
+        <select id="top_k">
+          <option value="4" selected>4</option>
+          <option value="2">2</option>
+          <option value="6">6</option>
+          <option value="8">8</option>
+        </select>
+        <div class="actions">
+          <button id="ask" type="button">Ask</button>
+          <button id="evaluate" class="secondary" type="button">Run evaluation</button>
+        </div>
+        <p class="muted" style="margin:0.85rem 0 0.15rem;">Golden questions</p>
+        <div class="examples" id="examples"><span class="muted">Loading examples…</span></div>
+      </section>
+      <section class="panel">
+        <div class="empty" id="empty">
+          <h2>Service console</h2>
+          <p class="muted">Ask a policy question to see the grounded answer, citations, retrieved chunks, latency, and token usage. Evaluation scores come from the harness, not from preset display values.</p>
+        </div>
+        <div id="status" hidden></div>
+        <div id="result" hidden>
+          <div class="stats" id="stats"></div>
+          <h2>Answer</h2>
+          <div class="answer" id="answer"></div>
+          <h2 style="margin-top:1rem;">Citations</h2>
+          <div id="citations"></div>
+          <h2 style="margin-top:1rem;">Retrieved chunks</h2>
+          <div id="retrieved"></div>
+        </div>
+        <div id="eval" hidden>
+          <h2>Evaluation report</h2>
+          <p class="muted" id="eval-meta"></p>
+          <div class="stats" id="eval-stats"></div>
+          <div id="eval-items"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const askBtn = document.getElementById("ask");
+    const evalBtn = document.getElementById("evaluate");
+
+    function clearNode(node) {
+      while (node.firstChild) node.removeChild(node.firstChild);
+    }
+    function addText(parent, tag, text, className) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      node.textContent = text;
+      parent.appendChild(node);
+      return node;
+    }
+    function stat(label, value) {
+      const box = document.createElement("div");
+      box.className = "stat";
+      addText(box, "span", label, "muted");
+      addText(box, "b", value);
+      return box;
+    }
+    function showStatus(message, kind) {
+      document.getElementById("empty").hidden = true;
+      const status = document.getElementById("status");
+      status.hidden = false;
+      status.className = kind;
+      status.textContent = message;
+    }
+
+    async function loadHealth() {
+      const health = document.getElementById("health");
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        clearNode(health);
+        [
+          data.status,
+          `${data.document_count} documents`,
+          `${data.chunk_count} chunks`,
+          data.generation_model,
+          data.llm_enabled ? "remote LLM enabled" : "local extractive",
+        ].forEach((label) => addText(health, "span", label, "pill"));
+      } catch (err) {
+        clearNode(health);
+        addText(health, "span", "Service unavailable", "pill");
+      }
+    }
+
+    async function loadExamples() {
+      const box = document.getElementById("examples");
+      try {
+        const res = await fetch("/v1/examples");
+        const data = await res.json();
+        clearNode(box);
+        (data.items || []).forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = item.question;
+          btn.addEventListener("click", () => {
+            document.getElementById("question").value = item.question;
+          });
+          box.appendChild(btn);
+        });
+      } catch (err) {
+        clearNode(box);
+        addText(box, "span", "Examples could not be loaded.", "muted");
+      }
+    }
+
+    function renderReport(data) {
+      document.getElementById("result").hidden = true;
+      document.getElementById("status").hidden = true;
+      document.getElementById("eval").hidden = false;
+      const summary = data.summary || {};
+      document.getElementById("eval-meta").textContent =
+        `${data.dataset || "golden"} · ${data.generation_model || ""} · ${data.generated_at || ""}`;
+      const stats = document.getElementById("eval-stats");
+      clearNode(stats);
+      stats.append(
+        stat("Precision@k", Number(summary.retrieval_precision_at_k).toFixed(4)),
+        stat("Recall@k", Number(summary.retrieval_recall_at_k).toFixed(4)),
+        stat("Faithfulness", Number(summary.faithfulness).toFixed(4)),
+        stat("Citation accuracy", Number(summary.citation_accuracy).toFixed(4)),
+      );
+      const items = document.getElementById("eval-items");
+      clearNode(items);
+      (data.items || []).forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "item";
+        addText(card, "strong", item.question || item.id);
+        addText(card, "div", `precision ${item.retrieval_precision_at_k} · recall ${item.retrieval_recall_at_k} · faithfulness ${item.faithfulness}`, "muted");
+        items.appendChild(card);
+      });
+    }
+
+    async function loadLatestReport() {
+      try {
+        const res = await fetch("/v1/evaluate/latest");
+        if (!res.ok) return;
+        renderReport(await res.json());
+      } catch (err) {
+        return;
+      }
+    }
+
+    async function ask() {
+      const question = document.getElementById("question").value.trim();
+      if (question.length < 3) {
+        showStatus("Enter a question with at least three characters.", "error");
+        return;
+      }
+      askBtn.disabled = true;
+      evalBtn.disabled = true;
+      document.getElementById("result").hidden = true;
+      document.getElementById("eval").hidden = true;
+      showStatus("Retrieving policy chunks and generating a cited answer…", "loading");
+      try {
+        const res = await fetch("/v1/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            top_k: Number(document.getElementById("top_k").value),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "The query failed.");
+        document.getElementById("status").hidden = true;
+        document.getElementById("result").hidden = false;
+        document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+        const stats = document.getElementById("stats");
+        clearNode(stats);
+        stats.append(
+          stat("Grounded", data.grounded ? "Yes" : "No"),
+          stat("Latency", `${data.latency_ms} ms`),
+          stat("Tokens", String(data.usage?.total_tokens ?? "—")),
+          stat("Model", data.usage?.model || "—"),
+        );
+        document.getElementById("answer").textContent = data.answer;
+        const citations = document.getElementById("citations");
+        clearNode(citations);
+        if (!(data.citations || []).length) addText(citations, "p", "No citations were returned.", "muted");
+        (data.citations || []).forEach((cite) => {
+          const card = document.createElement("div");
+          card.className = "cite";
+          addText(card, "strong", `${cite.doc_id} · ${cite.title}`);
+          addText(card, "div", cite.section || "", "muted");
+          citations.appendChild(card);
+        });
+        const retrieved = document.getElementById("retrieved");
+        clearNode(retrieved);
+        (data.retrieved || []).forEach((chunk) => {
+          const card = document.createElement("div");
+          card.className = "chunk";
+          addText(card, "strong", `${chunk.doc_id} · ${chunk.section}`);
+          addText(card, "div", `score ${chunk.score}`, "muted");
+          addText(card, "div", chunk.text || "");
+          retrieved.appendChild(card);
+        });
+      } catch (err) {
+        showStatus(String(err.message || err), "error");
+      } finally {
+        askBtn.disabled = false;
+        evalBtn.disabled = false;
+      }
+    }
+
+    async function runEval() {
+      askBtn.disabled = true;
+      evalBtn.disabled = true;
+      document.getElementById("result").hidden = true;
+      document.getElementById("eval").hidden = true;
+      showStatus("Running the golden evaluation harness against this service…", "loading");
+      try {
+        const res = await fetch("/v1/evaluate", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Evaluation failed.");
+        renderReport(data);
+      } catch (err) {
+        showStatus(String(err.message || err), "error");
+      } finally {
+        askBtn.disabled = false;
+        evalBtn.disabled = false;
+      }
+    }
+
+    askBtn.addEventListener("click", ask);
+    evalBtn.addEventListener("click", runEval);
+    loadHealth();
+    loadExamples();
+    loadLatestReport();
+  </script>
+</body>
+</html>
